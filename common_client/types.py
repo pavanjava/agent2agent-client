@@ -340,6 +340,7 @@ class AgentCard(BaseModel):
     defaultInputModes: List[str] = ["text"]
     defaultOutputModes: List[str] = ["text"]
     skills: List[AgentSkill]
+    signatures: List[dict[str, Any]] | None = None
 
 
 class A2AClientError(Exception):
@@ -357,6 +358,10 @@ class A2AClientJSONError(A2AClientError):
     def __init__(self, message: str):
         self.message = message
         super().__init__(f"JSON Error: {message}")
+
+
+class A2AClientCardError(A2AClientError):
+    """The agent card is not safe to use."""
 
 
 class MissingAPIKeyError(Exception):
