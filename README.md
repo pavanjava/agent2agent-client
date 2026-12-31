@@ -10,6 +10,12 @@ This repository is a wrapper for building google a2a client, without explicitly 
 
     - `pip install agent2agent-client` from pypi.org
 
+# Security
+* **Agent card url.** `A2ACardResolver` rejects a card whose `url` is on a different origin (scheme, host, port) than the address it was fetched from. Pass `allow_cross_origin=True` if you trust it.
+* **Card signatures.** Pass `trusted_keys` (a list of public JWKs) to require a valid signature from one of them. Without it, signatures are not verified.
+* **Authentication.** Pass `headers` to `A2AClient`, e.g. `A2AClient(url=..., headers={"Authorization": f"Bearer {token}"})`.
+* **Invisible characters** (zero-width space, bidirectional overrides, Unicode tags and similar) are removed from requests and replies.
+
 # How to use this?
 ```python
 # streaming_echo_client.py (Modifications based on echo_client.py)
